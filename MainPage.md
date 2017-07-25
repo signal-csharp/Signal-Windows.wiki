@@ -19,7 +19,7 @@ The OutgoingQueue is the input queue of the OutgoingMessages task. The UI task d
 The SelectedThread is the conversation which was opened. It can be changed by selecting a new conversation, or by hitting the back button in the narrow state.
 
 #### `Dictionary<ulong, MessageBox> OutgoingCache`
-The OutgoingCache is a cache for outgoing messages which still havent been confirmed sent or delivered. _Note: We have to assess whether the locking assumptions hold true for the OutgoingCache. If not, we need more locking in our UI invocations._
+The OutgoingCache is a cache for outgoing messages which have not been confirmed as sent or delivered. It is used by the IncomingMessages and OutgoingMessages tasks, since these need to acquire a reference to a MessageBox to update it. _Note: We have to assess whether the locking assumptions hold true for the OutgoingCache. If not, we need more locking in our UI invocations._
 
 ### Tasks
 
